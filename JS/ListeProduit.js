@@ -15,7 +15,7 @@ import { CarteProduit } from "./CarteProduit.js";
         }
     }
 
-    // Retrouve une carte grâce à son id
+    // Retrouve une carte grâce à son id.
     trouver(id) {
         return this.carteProduits.find(carte => carte.id === id);
     }

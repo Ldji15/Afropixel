@@ -37,7 +37,7 @@ export class CarteProduit {
                 <div>${this.prix}F CFA</div>
                 <div class="div_actions">
                     <button data-id="${this.id}" data-action="ajouter">+</button>
-                    <span data-qte="${this.id}">${this.quantite}</span>
+                    <span data-qte="${this.id}">${this.quantite}</span> 
                     <button data-id="${this.id}" data-action="retirer">-</button>
                 </div>
             </div>
