@@ -1,31 +1,26 @@
-import { pictures } from "./pictures.js";
-import { ListeProduit } from "./ListeProduit.js";
-import { gererPanier, afficherResume, fermerResume } from "./panier.js";
-
-const liste_produits = new ListeProduit(pictures);
+import { pictures } from "../data/pictures.js";
+import { ListeProduit } from "./components/ListeProduit.js";
+import { actualiserPanier, afficherResume, fermerResume } from "./utils/panier.js";
 
 const photo = document.getElementById('photo');
 
-// On affiche la grille dans #photo
-photo.innerHTML = liste_produits.rendre();
+// On crée la liste ( à chaque + ou -, on actualise
+const liste_produits = new ListeProduit({
+    pictures,
+    onChange: () => actualiserPanier(liste_produits)
+});
 
-// Un seul écouteur de clic pour toute la page
+// On affiche la grille dans la page
+liste_produits.mount(photo);
+
+// Un seul écouteur de clic pour la croix et l'icône du panier
 document.addEventListener('click', function (e) {
-    // Clic sur + ou - : on modifie le panier
-    const bouton = e.target.closest('button[data-action]');
-    if (bouton) {
-        // dataset.id est du texte : Number() le transforme en nombre
-        gererPanier(liste_produits, Number(bouton.dataset.id), bouton.dataset.action);
-        return;
-    }
-
-    // Clic sur la croix de la carte du panier : on la ferme
+    // Clic sur la croix , le résumé
     if (e.target.closest('#fermer-panier')) {
         fermerResume();
         return;
     }
-
-    // Clic sur l'icône du panier : on affiche la carte du panier
+    // Clic sur l'icône du panier : on affiche la carte
     if (e.target.closest('#zone-panier')) {
         afficherResume(liste_produits);
     }
