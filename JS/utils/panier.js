@@ -1,20 +1,18 @@
-// Met à jour le petit chiffre rouge sur le panier
+// Mettre à jour le petit chiffre rouge sur le panier
 export function majPanier(liste) {
     document.getElementById('nb-articles').textContent = liste.nombreArticles();
 }
 
-// Appelée à chaque + ou - (ajouter - retirer)
 export function actualiserPanier(liste) {
     majPanier(liste);
     afficherResume(liste);   // résumé des produits choisis
 }
 
-// Remplit la carte du panier (en haut à gauche) et l'affiche
+// Remplit la carte du panier et l'affiche, le tab résumé 
 export function afficherResume(liste) {
     const resume = document.getElementById('resume-panier');
     const articles = liste.articlesChoisis();
 
-    // Une ligne de tableau par article choisi
     let lignes = '';
     for (const carte of articles) {
         lignes += `
@@ -27,7 +25,7 @@ export function afficherResume(liste) {
         `;
     }
 
-    // Panier vide : un petit message
+    // Panier vide 
     if (articles.length === 0) {
         lignes = '<tr><td colspan="4">Panier vide</td></tr>';
     }

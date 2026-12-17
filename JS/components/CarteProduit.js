@@ -1,11 +1,9 @@
 import { Component } from '../core/Component.js';
-
-// Une carte = un produit (image, nom, prix, boutons + et -)
 export class CarteProduit extends Component {
 
     constructor(props) {
         super(props);
-        // Infos du produit
+
         this.id = props.id;
         this.nom = props.nom;
         this.prix = props.prix;
@@ -15,7 +13,6 @@ export class CarteProduit extends Component {
         this.state = { quantite: 0 };
     }
 
-    // la liste et le panier lisent carte.quantite
     get quantite() {
         return this.state.quantite;  // dans listProduit, panier aussi 
     }
@@ -48,7 +45,7 @@ export class CarteProduit extends Component {
                 this.setState(({ quantite }) => ({ quantite: quantite - 1 })); 
             }
 
-            // On prévient la liste que la quantité a changé
+            // quantité change
             this.props.onChange?.();
         });
     }

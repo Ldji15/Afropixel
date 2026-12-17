@@ -2,8 +2,8 @@
 export class Component {
 
     constructor(props = {}) {
-        this.props = props;   // les infos reçues de l'extérieur
-        this.state = {};      // les données qui changent ( on verra dans setState)
+        this.props = props;   // infos reçues de l'extérieur
+        this.state = {};      // données qui changent ( on verra dans setState)
         this.element = null;  // l'élément HTML du composant
     }
 
@@ -37,14 +37,14 @@ export class Component {
         container.appendChild(this.render());
     }
 
-    // Redessine le composant à la même place
+    // Redessine le composant à la mm place
     update() {
         if (!this.element) return;
         const oldElement = this.element;
         oldElement.replaceWith(this.render());
     }
 
-    // Change l'état puis redessine 
+    // Change l'etat puis redessine ( elle accepte un onjet ou une fonction)
     setState(partial) {
         const changes = typeof partial === 'function' ? partial(this.state) : partial;
         this.state = { ...this.state, ...changes };

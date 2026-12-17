@@ -13,14 +13,14 @@ const liste_produits = new ListeProduit({
 // On affiche la grille dans la page
 liste_produits.mount(photo);
 
-// Un seul écouteur de clic pour la croix et l'icône du panier
+// Un seul écouteur de clic pour le panier et le résumé
 document.addEventListener('click', function (e) {
     // Clic sur la croix , le résumé
     if (e.target.closest('#fermer-panier')) {
         fermerResume();
         return;
     }
-    // Clic sur l'icône du panier : on affiche la carte
+    // Clic sur l'icône du panier, on affiche la carte
     if (e.target.closest('#zone-panier')) {
         afficherResume(liste_produits);
     }

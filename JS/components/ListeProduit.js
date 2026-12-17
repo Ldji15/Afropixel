@@ -8,7 +8,7 @@ export class ListeProduit extends Component {
         super(props);
         // Une carte pour chaque image du tableau pictures
         this.carteProduits = props.pictures.map(
-            picture => new CarteProduit({ ...picture, onChange: props.onChange })
+            picture => new CarteProduit({ ...picture, onChange: props.onChange })  // onQuelqueChose
         );
     }
 
